@@ -1,1 +1,1 @@
-# ColorMe
+Leia FIREBASE_GUIDE.txt para instruções de configuração do Firebase.

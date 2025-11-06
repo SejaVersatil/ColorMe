@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel Admin — ColorMe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><div class="logo">CM</div><div class="brand-text">ColorMe</div></div>
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="login.html">Entrar / Cadastro</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+      <a href="#" id="cart-link">Carrinho (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Painel Administrativo</h1>
+    <div id="admin-area" class="card">
+      <div id="admin-controls">
+        <h2>Produtos</h2>
+        <div id="product-list"></div>
+        <h3>Criar / Editar Produto</h3>
+        <input id="p-title" placeholder="Título" />
+        <textarea id="p-desc" placeholder="Descrição"></textarea>
+        <input id="p-price" type="number" placeholder="Preço" />
+        <input id="p-image" type="file" accept="image/*" />
+        <div class="row">
+          <button id="btn-save-product" class="btn btn-primary">Salvar produto</button>
+        </div>
+      </div>
+      <div id="admin-msg" class="muted"></div>
+    </div>
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

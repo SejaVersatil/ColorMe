@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Entrar — ColorMe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><div class="logo">CM</div><div class="brand-text">ColorMe</div></div>
+    <nav class="nav">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja</a>
+      <a href="login.html">Entrar / Cadastro</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+      <a href="#" id="cart-link">Carrinho (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Entrar / Cadastrar</h1>
+    <div class="card">
+      <div id="auth-forms">
+        <input id="email" type="email" placeholder="E‑mail" />
+        <input id="password" type="password" placeholder="Senha" />
+        <div class="row">
+          <button id="btn-register" class="btn">Cadastrar</button>
+          <button id="btn-login" class="btn btn-primary">Entrar</button>
+        </div>
+        <div class="row">
+          <button id="btn-google" class="btn">Entrar com Google</button>
+        </div>
+        <div id="auth-message" class="muted"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="firebase.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

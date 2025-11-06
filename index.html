@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ColorMe — Cadernos de Colorir</title>
+  <meta name="description" content="ColorMe - cadernos de colorir artesanais" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="brand"><div class="logo">CM</div><div class="brand-text">ColorMe</div></div>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="loja.html">Loja</a>
+        <a href="login.html">Entrar / Cadastro</a>
+        <a href="admin.html" class="admin-link">Admin</a>
+        <a href="#" id="cart-link">Carrinho (0)</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <img src="assets/hero.jpg" alt="ColorMe" class="hero-img"/>
+        <div class="hero-text">
+          <h1>Cadernos de colorir para todas as idades</h1>
+          <p>Ilustrações delicadas, tons pastéis e muito carinho em cada página.</p>
+          <a href="loja.html" class="btn btn-primary">Ver produtos</a>
+        </div>
+      </section>
+
+      <section id="destaques" class="products-section">
+        <h2>Destaques</h2>
+        <div id="product-grid" class="grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      © <span id="year"></span> ColorMe — Feito com carinho.
+    </footer>
+  </div>
+
+  <script src="firebase.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

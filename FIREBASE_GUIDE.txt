@@ -1,0 +1,9 @@
+Guia Rápido Firebase - ColorMe (segurança e deploy)
+1) Criar projeto no Firebase console
+2) Habilitar Authentication: Email/Password e Google
+3) Criar app Web e copiar config -> criar config.js com os valores (use config.example.js)
+4) Firestore: criar coleções 'products', 'orders', 'admins'
+5) No Authentication crie seu usuário admin (ou registre via site), copie UID e em Firestore crie doc admins/{uid}
+6) Ajuste regras Firestore e Storage conforme FIREBASE_GUIDE.txt no pacote
+7) Teste localmente (abra index.html) e crie produtos via painel Admin
+8) Faça deploy no GitHub Pages (ou Vercel)

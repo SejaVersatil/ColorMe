@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Produto — ColorMe</title><link rel="stylesheet" href="style.css"/></head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">CM</div><div class="brand-text">ColorMe</div></div><nav class="nav"><a href="index.html">Início</a><a href="loja.html">Loja</a><a href="login.html">Entrar / Cadastro</a><a href="admin.html" class="admin-link">Admin</a><a href="#" id="cart-link">Carrinho (0)</a></nav></header>
+  <main class="container"><div id="product-area"></div></main>
+  <script src="firebase.js"></script>
+  <script>
+    (async function(){
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      if(!id) return document.getElementById('product-area').innerText = 'Produto não especificado';
+      const doc = await window.firebaseDB.collection('products').doc(id).get();
+      if(!doc.exists) return document.getElementById('product-area').innerText = 'Produto não encontrado';
+      const p = doc.data();
+      document.getElementById('product-area').innerHTML = '<div class="card"><img src="'+((p.images&&p.images[0])||'assets/placeholder_product.jpg')+'" style="width:100%;max-height:420px;object-fit:cover;border-radius:8px;"/><h1>'+p.title+'</h1><p>'+p.description+'</p><div><strong>R$ '+Number(p.salePrice||p.price).toFixed(2)+'</strong></div><div class="row"><button class="btn btn-primary" onclick="(function(){ const cart = JSON.parse(localStorage.getItem(\'colorme_cart\')||'[]'); cart.push({product: {id: \''+id+'\', title: \''+p.title+'\', price: '+p.price+'}, qty:1}); localStorage.setItem(\'colorme_cart\', JSON.stringify(cart)); alert(\'Adicionado ao carrinho\'); })()">Adicionar ao carrinho</button> <button class="btn" onclick="window.open('https://api.whatsapp.com/send?phone=5571991801276&text=' + encodeURIComponent('Quero este produto: '+p.title), '_blank')">Pedir via WhatsApp</button></div></div>';
+    })();
+  </script>
+</body>
+</html>
